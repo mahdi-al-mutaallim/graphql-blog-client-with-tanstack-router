@@ -8,106 +8,124 @@
 // You should NOT make any changes in this file as it will be overwritten.
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
-import { Route as rootRouteImport } from './routes/__root'
-import { Route as SignupRouteImport } from './routes/signup'
-import { Route as SigninRouteImport } from './routes/signin'
-import { Route as BlogsRouteImport } from './routes/blogs'
-import { Route as IndexRouteImport } from './routes/index'
+import { Route as rootRouteImport } from "./routes/__root";
+import { Route as IndexRouteImport } from "./routes/index";
+import { Route as PostsPostIdRouteImport } from "./routes/posts/$postId";
+import { Route as PostsIndexRouteImport } from "./routes/posts/index";
+import { Route as SigninRouteImport } from "./routes/signin";
+import { Route as SignupRouteImport } from "./routes/signup";
 
 const SignupRoute = SignupRouteImport.update({
-  id: '/signup',
-  path: '/signup',
-  getParentRoute: () => rootRouteImport,
-} as any)
+	id: "/signup",
+	path: "/signup",
+	getParentRoute: () => rootRouteImport,
+} as any);
 const SigninRoute = SigninRouteImport.update({
-  id: '/signin',
-  path: '/signin',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BlogsRoute = BlogsRouteImport.update({
-  id: '/blogs',
-  path: '/blogs',
-  getParentRoute: () => rootRouteImport,
-} as any)
+	id: "/signin",
+	path: "/signin",
+	getParentRoute: () => rootRouteImport,
+} as any);
 const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
+	id: "/",
+	path: "/",
+	getParentRoute: () => rootRouteImport,
+} as any);
+const PostsIndexRoute = PostsIndexRouteImport.update({
+	id: "/posts/",
+	path: "/posts/",
+	getParentRoute: () => rootRouteImport,
+} as any);
+const PostsPostIdRoute = PostsPostIdRouteImport.update({
+	id: "/posts/$postId",
+	path: "/posts/$postId",
+	getParentRoute: () => rootRouteImport,
+} as any);
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
-  '/blogs': typeof BlogsRoute
-  '/signin': typeof SigninRoute
-  '/signup': typeof SignupRoute
+	"/": typeof IndexRoute;
+	"/signin": typeof SigninRoute;
+	"/signup": typeof SignupRoute;
+	"/posts/$postId": typeof PostsPostIdRoute;
+	"/posts": typeof PostsIndexRoute;
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
-  '/blogs': typeof BlogsRoute
-  '/signin': typeof SigninRoute
-  '/signup': typeof SignupRoute
+	"/": typeof IndexRoute;
+	"/signin": typeof SigninRoute;
+	"/signup": typeof SignupRoute;
+	"/posts/$postId": typeof PostsPostIdRoute;
+	"/posts": typeof PostsIndexRoute;
 }
 export interface FileRoutesById {
-  __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
-  '/blogs': typeof BlogsRoute
-  '/signin': typeof SigninRoute
-  '/signup': typeof SignupRoute
+	__root__: typeof rootRouteImport;
+	"/": typeof IndexRoute;
+	"/signin": typeof SigninRoute;
+	"/signup": typeof SignupRoute;
+	"/posts/$postId": typeof PostsPostIdRoute;
+	"/posts/": typeof PostsIndexRoute;
 }
 export interface FileRouteTypes {
-  fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/blogs' | '/signin' | '/signup'
-  fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/blogs' | '/signin' | '/signup'
-  id: '__root__' | '/' | '/blogs' | '/signin' | '/signup'
-  fileRoutesById: FileRoutesById
+	fileRoutesByFullPath: FileRoutesByFullPath;
+	fullPaths: "/" | "/signin" | "/signup" | "/posts/$postId" | "/posts";
+	fileRoutesByTo: FileRoutesByTo;
+	to: "/" | "/signin" | "/signup" | "/posts/$postId" | "/posts";
+	id: "__root__" | "/" | "/signin" | "/signup" | "/posts/$postId" | "/posts/";
+	fileRoutesById: FileRoutesById;
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
-  BlogsRoute: typeof BlogsRoute
-  SigninRoute: typeof SigninRoute
-  SignupRoute: typeof SignupRoute
+	IndexRoute: typeof IndexRoute;
+	SigninRoute: typeof SigninRoute;
+	SignupRoute: typeof SignupRoute;
+	PostsPostIdRoute: typeof PostsPostIdRoute;
+	PostsIndexRoute: typeof PostsIndexRoute;
 }
 
-declare module '@tanstack/react-router' {
-  interface FileRoutesByPath {
-    '/signup': {
-      id: '/signup'
-      path: '/signup'
-      fullPath: '/signup'
-      preLoaderRoute: typeof SignupRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/signin': {
-      id: '/signin'
-      path: '/signin'
-      fullPath: '/signin'
-      preLoaderRoute: typeof SigninRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blogs': {
-      id: '/blogs'
-      path: '/blogs'
-      fullPath: '/blogs'
-      preLoaderRoute: typeof BlogsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-  }
+declare module "@tanstack/react-router" {
+	interface FileRoutesByPath {
+		"/signup": {
+			id: "/signup";
+			path: "/signup";
+			fullPath: "/signup";
+			preLoaderRoute: typeof SignupRouteImport;
+			parentRoute: typeof rootRouteImport;
+		};
+		"/signin": {
+			id: "/signin";
+			path: "/signin";
+			fullPath: "/signin";
+			preLoaderRoute: typeof SigninRouteImport;
+			parentRoute: typeof rootRouteImport;
+		};
+		"/": {
+			id: "/";
+			path: "/";
+			fullPath: "/";
+			preLoaderRoute: typeof IndexRouteImport;
+			parentRoute: typeof rootRouteImport;
+		};
+		"/posts/": {
+			id: "/posts/";
+			path: "/posts";
+			fullPath: "/posts";
+			preLoaderRoute: typeof PostsIndexRouteImport;
+			parentRoute: typeof rootRouteImport;
+		};
+		"/posts/$postId": {
+			id: "/posts/$postId";
+			path: "/posts/$postId";
+			fullPath: "/posts/$postId";
+			preLoaderRoute: typeof PostsPostIdRouteImport;
+			parentRoute: typeof rootRouteImport;
+		};
+	}
 }
 
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
-  BlogsRoute: BlogsRoute,
-  SigninRoute: SigninRoute,
-  SignupRoute: SignupRoute,
-}
+	IndexRoute: IndexRoute,
+	SigninRoute: SigninRoute,
+	SignupRoute: SignupRoute,
+	PostsPostIdRoute: PostsPostIdRoute,
+	PostsIndexRoute: PostsIndexRoute,
+};
 export const routeTree = rootRouteImport
-  ._addFileChildren(rootRouteChildren)
-  ._addFileTypes<FileRouteTypes>()
+	._addFileChildren(rootRouteChildren)
+	._addFileTypes<FileRouteTypes>();
